@@ -34,23 +34,39 @@ section.pale{background:var(--pale)}
 .intro p{color:var(--doux);font-size:19px;margin-top:16px}
 
 .hero{background:radial-gradient(70% 90% at 75% 100%,#4d7cff2e,transparent 70%);padding:80px 0 0;overflow:hidden}
-.hero .wrap{display:grid;grid-template-columns:.82fr 1.18fr;gap:32px;align-items:end}
+.hero .wrap{display:grid;grid-template-columns:.74fr 1.26fr;gap:32px;align-items:end}
 .hero-texte{align-self:center;padding-bottom:80px}
 .hero-texte p{color:var(--doux);font-size:20px;margin-top:22px;max-width:480px}
-.scene{display:flex;align-items:flex-end;justify-content:center;gap:0}
-.scene>svg{width:100%;min-width:0;margin-right:-20px}
-
-.entete{background:radial-gradient(60% 100% at 50% 100%,#4d7cff26,transparent 75%);padding:80px 0 64px;text-align:center}
-.entete p{color:var(--doux);font-size:20px;max-width:660px;margin:18px auto 0}
-
-.tel{width:250px;flex:none;border-radius:38px 38px 0 0;background:#0b1024;color:#f4f6fb;padding:14px 14px 0;box-shadow:0 -14px 60px -18px #3a63f080;position:relative}
-.encoche{width:80px;height:20px;background:#000;border-radius:20px;margin:0 auto 22px}
-.notif{background:#161d33;border:1px solid #4d7cff66;border-radius:18px;padding:16px;font-size:14px;line-height:1.5}
-.notif small{color:#8fb0ff;font-weight:500}
-.notif strong{display:block;font-size:17px;margin:4px 0 2px}
-.notif span{display:block;color:#a3abc0}
-.notif i{display:block;font-style:normal;text-align:center;font-weight:600;margin-top:14px;padding:10px;border-radius:11px;background:linear-gradient(#5b87ff,#3a63f0)}
-.tel em{display:block;text-align:center;font-style:normal;font-size:12px;color:#a3abc0;padding:16px 0 40px}
+.scene{display:flex;align-items:flex-end;justify-content:center;min-width:0}
+.tel{width:252px;flex:none;border-radius:38px 38px 0 0;background:#0b1024;color:#f4f6fb;padding:14px 12px 18px;box-shadow:0 -14px 60px -18px #3a63f080;position:relative;z-index:2}
+.encoche{width:80px;height:20px;background:#000;border-radius:20px;margin:0 auto 16px}
+.fil{height:300px;overflow:hidden;-webkit-mask-image:linear-gradient(#000 78%,transparent);mask-image:linear-gradient(#000 78%,transparent)}
+.notif{background:#161d33;border:1px solid #4d7cff40;border-radius:16px;padding:11px 14px;margin-bottom:8px;line-height:1.35;overflow:hidden;max-height:86px}
+.notif small{display:block;color:#8fb0ff;font-weight:500;font-size:12px}
+.notif strong{display:block;font-size:15px;font-weight:600;margin-top:2px}
+.notif.ok{background:linear-gradient(135deg,#2b4bc4,#1a2657);border-color:#8fb0ff99}
+.notif.ok small{color:#dbe4ff}
+.notif.ok strong{font-size:21px;font-family:var(--titre);font-weight:400}
+.notif.neuve{animation:tombe .55s cubic-bezier(.2,.8,.2,1) both}
+@keyframes tombe{from{opacity:0;max-height:0;padding-top:0;padding-bottom:0;margin-bottom:0;transform:translateY(-18px) scale(.95)}to{opacity:1;max-height:86px;transform:none}}
+.preuve{font-size:12px;line-height:1.45;color:#a3abc0;text-align:center;padding-top:12px}
+.preuve b{color:#f4f6fb;font-weight:600}
+.chantier{position:relative;flex:1;min-width:0;padding-top:64px}
+.chantier svg{display:block;width:100%;height:auto}
+.etiquette{position:absolute;top:0;left:50%;transform:translateX(-50%);white-space:nowrap;background:#fff;border:1px solid #3a63f033;border-radius:14px;padding:8px 18px;box-shadow:0 14px 34px -16px #3a63f099;text-align:center;line-height:1.25;transition:opacity .4s,transform .5s cubic-bezier(.2,.8,.2,1)}
+.etiquette small{display:block;font-size:12px;color:var(--doux)}
+.etiquette b{font-family:var(--titre);font-weight:400;font-size:24px}
+.signal{position:absolute;left:-6px;top:62%;width:14px;height:14px;border-radius:50%;background:#3a63f0;box-shadow:0 0 0 7px #4d7cff33,0 0 22px 8px #4d7cff66;opacity:0;pointer-events:none}
+.chantier.envoi .signal{animation:file .9s ease-in-out forwards}
+@keyframes file{0%{opacity:0;left:-6px;top:30%}15%{opacity:1}85%{opacity:1}100%{opacity:0;left:82%;top:82%}}
+.pompe,.liaison,.chaleur,.lueur{transition:opacity .6s,transform .6s cubic-bezier(.2,.8,.2,1)}
+.ventilo{transform-origin:76px 62px;animation:tourne 1.4s linear infinite}
+@keyframes tourne{to{transform:rotate(360deg)}}
+.chaleur path{stroke-dasharray:10 12;animation:souffle 1.2s linear infinite}
+@keyframes souffle{to{stroke-dashoffset:-44}}
+.chantier.attente .pompe{opacity:0;transform:translateY(-26px)}
+.chantier.attente .liaison,.chantier.attente .chaleur,.chantier.attente .lueur{opacity:0}
+.chantier.attente .etiquette{opacity:0;transform:translateX(-50%) translateY(10px)}
 
 .grille{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
 .grille.deux{grid-template-columns:repeat(2,1fr)}
@@ -140,8 +156,13 @@ section{padding:64px 0}
 .hero-texte p{margin-left:auto;margin-right:auto}
 .hero-texte .boutons{justify-content:center}
 .scene{flex-direction:column;align-items:center}
-.scene>svg{margin:0 0 20px}
+.tel{width:min(100%,290px);border-radius:34px;padding-bottom:18px}
+.fil{height:232px}
+.chantier{width:100%;padding-top:96px}
+.etiquette{top:22px}
+.chantier.envoi .signal{animation-name:descend}
+@keyframes descend{0%{opacity:0;left:48%;top:-10px}15%{opacity:1}85%{opacity:1}100%{opacity:0;left:82%;top:82%}}
 .etape{grid-template-columns:1fr;gap:14px}
 .ligne-b{grid-template-columns:1fr;gap:6px;text-align:left}
 }
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.ventilo,.chaleur path,.notif.neuve{animation:none}}
