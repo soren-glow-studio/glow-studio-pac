@@ -212,3 +212,9 @@ footer .legal a{display:inline-block;margin-right:18px}
 .cas .resume{padding:28px 24px 32px}
 .citation{font-size:23px}
 }
+.burger{width:46px;height:42px;padding:0;position:relative}
+.burger i{position:absolute;left:12px;right:12px;height:2px;border-radius:2px;background:var(--txt);transition:transform .2s,opacity .2s}
+.burger i:nth-child(1){top:13px}.burger i:nth-child(2){top:19px}.burger i:nth-child(3){top:25px}
+.burger[aria-expanded=true] i:nth-child(1){transform:translateY(6px) rotate(45deg)}.burger[aria-expanded=true] i:nth-child(2){opacity:0}.burger[aria-expanded=true] i:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
+.portrait img{width:100%;height:100%;object-fit:cover;border-radius:inherit;display:block}
+.portrait{overflow:hidden}

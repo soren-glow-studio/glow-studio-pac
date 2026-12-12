@@ -3,7 +3,7 @@ var m = document.querySelector('.menu');
 if (b) b.addEventListener('click', function () {
   var o = m.classList.toggle('ouvert');
   b.setAttribute('aria-expanded', o);
-  b.textContent = o ? 'Fermer' : 'Menu';
+  b.setAttribute('aria-label', o ? 'Fermer la navigation' : 'Ouvrir la navigation');
 });
 var fil = document.querySelector('.fil');
 var ch = document.querySelector('.chantier');
