@@ -166,3 +166,49 @@ section{padding:64px 0}
 .ligne-b{grid-template-columns:1fr;gap:6px;text-align:left}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.ventilo,.chaleur path,.notif.neuve{animation:none}}
+.preuves{padding:44px 0}
+.preuves p{text-align:center;color:var(--doux);font-size:15px;margin-bottom:22px}
+.bandeau{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;align-items:stretch}
+.bandeau a{display:grid;place-items:center;text-align:center;border:1px solid var(--bord);border-radius:18px;padding:18px;text-decoration:none;color:var(--txt);background:#fff;min-height:128px}
+.entete p{color:var(--doux);font-size:19px;margin-top:14px}
+.bandeau img{max-width:min(150px,100%);max-height:86px;width:auto;height:auto}
+.bandeau b{display:block;font-family:var(--titre);font-weight:400;font-size:30px;line-height:1.1}
+.bandeau span{display:block;color:var(--doux);font-size:14px}
+.video{max-width:880px;margin:0 auto;aspect-ratio:16/9;border-radius:22px;overflow:hidden;background:#0b1024;box-shadow:0 30px 60px -30px #1b2c5e99}
+.video iframe{width:100%;height:100%;border:0;display:block}
+.video+.chiffres,.chiffres+.video{margin-top:34px}
+.cas{display:grid;grid-template-columns:340px 1fr;width:100%;border:1px solid var(--bord);border-radius:28px;overflow:hidden;text-decoration:none;color:var(--txt);background:#fff;box-shadow:0 24px 50px -30px #1b2c5e80;transition:box-shadow .2s,border-color .2s}
+.cas+.cas{margin-top:28px}
+.cas:hover{border-color:#3a63f080;box-shadow:0 30px 60px -28px #3a63f099}
+.cas .logo-client{display:grid;place-items:center;padding:44px;background:radial-gradient(90% 90% at 50% 110%,#4d7cff2e,transparent 70%),var(--pale);min-height:260px}
+.cas .logo-client img,.tete-cas img{max-width:220px;max-height:140px;width:auto;height:auto}
+.cas .resume{padding:40px 44px}
+.cas .resume>span{display:block;color:var(--doux)}
+.cas .resume h2{font-size:30px;margin:4px 0 0}
+.cas .trio{display:flex;flex-wrap:wrap;gap:36px;margin:24px 0}
+.cas .trio b{display:block;font-family:var(--titre);font-weight:300;font-size:42px;line-height:1.1}
+.cas .trio span{color:var(--doux);font-size:14px}
+.cas .lire{display:inline-block;color:#fff;font-weight:600;padding:13px 24px;border-radius:13px;background:linear-gradient(#5b87ff,#3a63f0)}
+.tete-cas img{margin:0 auto 26px;display:block}
+.citation{max-width:760px;margin:0 auto 26px;text-align:center;font-family:var(--titre);font-weight:300;font-size:28px;line-height:1.4}
+.citation cite{display:block;font:normal 14px Inter,sans-serif;color:var(--doux);margin-top:8px}
+.avis{grid-template-columns:repeat(2,1fr)}
+.avis .carte .corps p{font-family:var(--titre);font-size:21px;color:var(--txt);line-height:1.45}
+.avis .carte span{display:block;color:var(--doux);font-size:14px;margin-top:12px}
+footer .cols{grid-template-columns:2fr 1fr 1.2fr 1.3fr}
+footer .legal{border-top:1px solid #ffffff1f;margin-top:40px;padding-top:22px;font-size:13px;line-height:1.7}
+footer .legal a{display:inline-block;margin-right:18px}
+@media(max-width:1140px){
+.burger{display:block}
+.menu{display:none;position:absolute;left:0;right:0;top:74px;background:#fff;border-bottom:1px solid var(--bord);padding:12px 24px 24px;flex-direction:column;align-items:stretch;gap:4px}
+.menu.ouvert{display:flex}
+.menu a{padding:12px 0;font-size:18px}
+.menu a.btn{text-align:center;margin-top:10px}
+}
+@media(max-width:860px){
+.bandeau{grid-template-columns:repeat(2,minmax(0,1fr))}
+.cas,.avis,footer .cols{grid-template-columns:1fr}
+.cas .logo-client{min-height:200px}
+.cas .resume{padding:28px 24px 32px}
+.citation{font-size:23px}
+}
