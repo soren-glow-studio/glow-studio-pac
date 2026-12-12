@@ -192,9 +192,19 @@ section{padding:64px 0}
 .tete-cas img{margin:0 auto 26px;display:block}
 .citation{max-width:760px;margin:0 auto 26px;text-align:center;font-family:var(--titre);font-weight:300;font-size:28px;line-height:1.4}
 .citation cite{display:block;font:normal 14px Inter,sans-serif;color:var(--doux);margin-top:8px}
-.avis{grid-template-columns:repeat(2,1fr)}
-.avis .carte .corps p{font-family:var(--titre);font-size:21px;color:var(--txt);line-height:1.45}
-.avis .carte span{display:block;color:var(--doux);font-size:14px;margin-top:12px}
+.scop .visuel{height:190px;align-items:center}
+.scop .visuel svg{width:100%;max-width:280px;height:170px}
+.scop h3 b{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#3a63f0;color:#fff;font:600 14px Inter,sans-serif;margin-right:10px;vertical-align:3px}
+.avis .corps{display:flex;flex-direction:column;height:100%}
+.avis .auteur{display:flex;align-items:center;gap:14px;margin-bottom:16px}
+.avis .auteur img,.avis .initiales{width:56px;height:56px;border-radius:50%;flex:none;object-fit:cover}
+.avis .initiales{display:grid;place-items:center;background:#e4ebff;color:#2b4bc4;font-weight:600;font-size:17px}
+.avis .auteur b{display:block;line-height:1.3}
+.avis .auteur div span{display:block;color:var(--doux);font-size:14px;line-height:1.35}
+.avis .carte .corps p{font-family:var(--titre);font-size:19px;color:var(--txt);line-height:1.45}
+.avis .marque-client{margin-top:auto;padding-top:18px;font-weight:600;font-size:15px;color:var(--doux)}
+.avis .marque-client img{height:30px;width:auto;max-width:150px;filter:brightness(0);opacity:.75;display:block}
+td small{display:block;color:var(--doux);font-size:13px;font-weight:400;line-height:1.45;margin-top:3px;max-width:430px}
 footer .cols{grid-template-columns:2fr 1fr 1.2fr 1.3fr}
 footer .legal{border-top:1px solid #ffffff1f;margin-top:40px;padding-top:22px;font-size:13px;line-height:1.7}
 footer .legal a{display:inline-block;margin-right:18px}
@@ -207,7 +217,7 @@ footer .legal a{display:inline-block;margin-right:18px}
 }
 @media(max-width:860px){
 .bandeau{grid-template-columns:repeat(2,minmax(0,1fr))}
-.cas,.avis,footer .cols{grid-template-columns:1fr}
+.cas,.grille.avis,footer .cols{grid-template-columns:1fr}
 .cas .logo-client{min-height:200px}
 .cas .resume{padding:28px 24px 32px}
 .citation{font-size:23px}
